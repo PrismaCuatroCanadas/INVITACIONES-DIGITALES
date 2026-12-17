@@ -214,10 +214,11 @@ body[data-estilo=botanico] .card::after{display:none}
 .sealbig.flat{width:128px;height:128px;background:none;box-shadow:none}
 .seal.flat svg,.sealbig.flat svg{width:100%;height:100%;filter:drop-shadow(0 5px 6px rgba(0,0,0,.4));opacity:1}
 .sealimg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 6px rgba(0,0,0,.4))}
-.brand{margin:10px 28px 0;padding:30px 12px 0;text-align:center;border-top:1px solid var(--g1);font-size:.95rem;color:var(--soft)}
-.brand b{display:block;font:700 .92rem var(--fd);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);margin-top:3px}
+.brand{margin:34px 0 0;padding:26px 20px 34px;text-align:center;background:#16131a;color:#b9b0a2;font-size:.78rem;position:relative;z-index:3}
+.brand b{display:block;font:700 .74rem var(--fd);letter-spacing:.26em;text-transform:uppercase;color:#f0e3c0;margin-top:3px}
+.brand .pr{width:28px;height:28px;margin-bottom:6px}
 .pr{width:36px;height:36px;margin:0 auto 8px;display:block;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.bl{display:inline-block;margin-top:14px;font:600 .64rem var(--fd);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);border:1px solid var(--g2);border-radius:999px;padding:10px 16px}
+.bl{display:inline-block;margin-top:12px;font:600 .58rem var(--fd);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:#f0e3c0;border:1px solid #8a7a52;border-radius:999px;padding:8px 16px}
 </style>
 </head>
 <body>
@@ -327,7 +328,7 @@ function sealBig(d){const m=selloMode(d);return`<div class="sealbig${m==='icono'
 function brand(d){
   if(!String(d.marcaNombre||'').trim())return'';
   const tel=String(d.marcaTel||'').replace(/\D/g,'');
-  return`<footer class="brand rv"><svg class="pr" viewBox="0 0 48 48"><path d="M20 8 36 38H4Z" style="stroke:var(--g2)"/><path d="M4 26l12-3" style="stroke:var(--g1)"/><path d="M28 21l16-5" style="stroke:var(--g1)"/><path d="M30 26l15 1" style="stroke:var(--g2)"/><path d="M32 31l13 7" style="stroke:var(--g3)"/></svg><p>${esc(d.marcaTexto||'Invitación realizada por')}<b>${esc(d.marcaNombre)}</b></p>${tel?`<a class="bl" href="https://wa.me/${tel}?text=${encodeURIComponent('Hola, vi una invitación digital y quiero una similar.')}" target="_blank" rel="noopener">¿Quieres una invitación similar? Escríbenos</a>`:''}</footer>`;
+  return`<footer class="brand rv"><svg class="pr" viewBox="0 0 48 48"><path d="M20 8 36 38H4Z" style="stroke:var(--g2)"/><path d="M4 26l12-3" style="stroke:var(--g1)"/><path d="M28 21l16-5" style="stroke:var(--g1)"/><path d="M30 26l15 1" style="stroke:var(--g2)"/><path d="M32 31l13 7" style="stroke:var(--g3)"/></svg><p>${esc(d.marcaTexto||'Invitación realizada por')}<b>${esc(d.marcaNombre)}</b></p>${tel?`<a class="bl" href="https://wa.me/${tel}?text=${encodeURIComponent('Hola, vi una invitación digital y quiero una similar.')}" target="_blank" rel="noopener">Contactar</a>`:''}</footer>`;
 }
 function setupCar(){
   $$('.car').forEach(c=>{const t=$('.car-t',c),im=$$('img',t),dots=$$('.car-d i',c);if(!im.length)return;
@@ -447,7 +448,7 @@ function build(d){
       if(e.lugar||e.direccion)h+=`<p class="lug"><b>Lugar</b>${esc(e.lugar||'')}${e.lugar&&e.direccion?'<br>':''}${esc(e.direccion||'')}</p>`;
       const im=url(e.imagen);if(im){const tam=Math.min(100,Math.max(30,+e.imagenTam||100));h+=`<figure class="lugfig"><img data-zoom src="${esc(im)}" alt="" style="width:${tam}%"></figure>`}
       if(e.nota)h+=`<p class="nota">${nl(e.nota)}</p>`;
-      h+='<div class="btns">'+(fd?`<button class="btn" data-ics="${i}">Agendar</button>`:'')+(mp?`<a class="btn ghost" href="${esc(mp)}" target="_blank" rel="noopener">Cómo llegar</a>`:'')+'</div></article>';
+      h+='<div class="btns">'+(mp?`<a class="btn" href="${esc(mp)}" target="_blank" rel="noopener">Cómo llegar</a>`:'')+'</div></article>';
     });
     h+='</section>';
   }
@@ -473,7 +474,7 @@ function build(d){
   if(d.firmaPre)h+=`<p class="pre rv">${esc(d.firmaPre)}</p>`;
   if(d.firma)h+=`<p class="firma rv">${esc(d.firma)}</p>`;
   if(d.firmaSub)h+=`<p class="fsub rv">${nl(d.firmaSub)}</p>`;
-  h+='<button class="btn ghost again rv" data-replay>Ver de nuevo</button></section>'+brand(d)+'<div style="height:40px"></div></div>';
+  h+='<button class="btn ghost again rv" data-replay>Ver de nuevo</button></section>'+brand(d)+'</div>';
   h+=`<button id="mute" aria-label="Música" class="${Music.muted?'muted':''}"><svg class="on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button><div id="lb"><img alt=""></div>`;
   /* sobre */
   if(!state.opened){
